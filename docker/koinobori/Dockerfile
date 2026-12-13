@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
 FROM public.ecr.aws/lambda/python:3.14.2026.12.13.12@sha256:531a41b447202d4d01f9a075e4ae870ab34666b772808ae086aa8160b85dce36 AS base
 
 FROM base AS deps
