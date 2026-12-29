@@ -4,7 +4,7 @@ import logging
 import logging.config
 from typing import TYPE_CHECKING, Any, Literal, cast
 
-import orjson
+import jiter
 import structlog
 
 if TYPE_CHECKING:
@@ -41,9 +41,8 @@ def init_logging(mode: Literal["console", "json"] = "console") -> None:
         case "json":
             processors.append(structlog.processors.dict_tracebacks)
 
-            def orjson_dumps(*args: Any, **kwargs: Any) -> str:
-                kwargs["option"] = orjson.OPT_SORT_KEYS
-                return orjson.dumps(*args, **kwargs).decode()
+            def jiter_dumps(*args: Any, **kwargs: Any) -> str:
+                return jiter.to_json(*args, **kwargs).decode()
 
             def stdlib_dumps(*args: Any, **kwargs: Any) -> str:
                 kwargs["sort_keys"] = True
@@ -51,7 +50,7 @@ def init_logging(mode: Literal["console", "json"] = "console") -> None:
 
             def safe_dumps(*args: Any, **kwargs: Any) -> str:
                 with contextlib.suppress(Exception):
-                    return orjson_dumps(*args, **kwargs)
+                    return jiter_dumps(*args, **kwargs)
 
                 with contextlib.suppress(Exception):
                     return stdlib_dumps(*args, **kwargs)
