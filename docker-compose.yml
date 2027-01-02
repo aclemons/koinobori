@@ -11,7 +11,7 @@ services:
     environment:
       - TZ=UTC
     ports:
-      - 4566:4566
+      - 127.0.0.1:4566:4566
   lambda:
     image: koinobori/dev:latest
     build:
