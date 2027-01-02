@@ -5,7 +5,7 @@ FROM base AS deps
 
 WORKDIR /tmp/koinobori
 
-ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_SYSTEM_PYTHON=1
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PIP_SYSTEM_PYTHON=1
 
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
